@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Out of Balance: the town</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body class="town">
+    <h1>
+      <span class="brand">Pennypost</span> Out of Balance: the town
+      <span class="links">
+        <a href="./">The counter</a>
+        <a class="story" href="history.html">What really happened</a>
+      </span>
+    </h1>
+    <div id="branches"></div>
+    <div id="stage"></div>
+    <div id="ticker" aria-label="Local news"></div>
+    <section class="panel" id="controls" aria-label="Network controls">
+      <p id="headline" aria-live="polite"></p>
+      <fieldset id="policy"></fieldset>
+      <button type="button" id="day">Run a day</button>
+      <button type="button" id="week">Run a week</button>
+      <button type="button" id="compare">Compare all branches</button>
+      <button type="button" id="restart">Start again</button>
+    </section>
+    <section class="panel" id="news" aria-label="Branch news">
+      <div id="dossier" aria-live="polite"></div>
+    </section>
+    <script type="module" src="/src/town/main.ts"></script>
+  </body>
+</html>

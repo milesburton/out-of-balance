@@ -1,0 +1,39 @@
+{
+  "name": "out-of-balance",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A game about finding, preventing and proving accounting faults in branch computer systems",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "e2e": "vite build && playwright test",
+    "deploy": "deploy/deploy.sh",
+    "prepare": "[ -n \"$CI\" ] || git config core.hooksPath .husky",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --config .oxlintrc.json --deny-warnings src test e2e",
+    "format": "oxfmt -c .oxfmtrc.json",
+    "format:check": "oxfmt -c .oxfmtrc.json --check",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run coverage"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.188.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

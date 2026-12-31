@@ -1,0 +1,191 @@
+.town {
+  padding: 0;
+}
+.town h1 {
+  margin: 0.6rem 1rem;
+}
+.town h1 a {
+  color: #9fc8ea;
+  font-size: 0.85rem;
+  margin-left: 1rem;
+}
+.town #stage {
+  position: fixed;
+  inset: 0;
+  display: none;
+}
+.town.three #stage {
+  display: block;
+}
+.town.three h1 {
+  position: absolute;
+  z-index: 2;
+  text-shadow: 0 1px 4px #000;
+}
+.town .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+#branches {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  padding: 0 1rem;
+  max-width: 40rem;
+}
+.town.three #branches {
+  display: none;
+}
+button[data-status] {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.5rem;
+  background: #2f6b45;
+  border: 1px solid #0006;
+}
+button[data-status="answered"] {
+  background: #9a6a10;
+}
+button[data-status="blamed"] {
+  background: #a1121a;
+}
+button[data-status="closed"] {
+  background: #2a2a2a;
+  color: #aaa;
+  text-decoration: line-through;
+}
+.panel {
+  margin: 1rem;
+  padding: 0.8rem 1rem;
+  max-width: 24rem;
+  background: #f2f5f7;
+  color: #14202b;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+.town.three .panel {
+  position: fixed;
+  z-index: 2;
+  bottom: 0;
+  margin: 0.6rem;
+  max-height: 40vh;
+  overflow: auto;
+  opacity: 0.96;
+}
+.town.three #controls {
+  left: 0;
+}
+.town.three #news {
+  right: 0;
+}
+.panel fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+.panel label {
+  display: block;
+  margin: 0.2rem 0;
+}
+.panel button {
+  padding: 0.45rem 0.8rem;
+}
+.panel h2 {
+  font-size: 0.95rem;
+  margin: 0 0 0.4rem;
+}
+/* Controls sit beside the town, never over it. */
+.town.three #stage {
+  inset: 0 0 0 26rem;
+}
+.town.three .panel {
+  left: 0;
+  right: auto;
+  box-sizing: border-box;
+  width: 25rem;
+  margin: 0.5rem;
+}
+.town.three #controls {
+  top: 2.8rem;
+  bottom: auto;
+}
+.town.three #news {
+  bottom: 0;
+  max-height: calc(100vh - 28rem);
+}
+@media (max-width: 800px) {
+  .town.three #stage {
+    inset: 0 0 45vh 0;
+  }
+  .town.three #controls {
+    top: 55vh;
+    bottom: 0;
+    right: 0;
+    width: auto;
+    max-height: none;
+  }
+  .town.three #news {
+    display: none;
+  }
+}
+#ticker {
+  display: flex;
+  gap: 2.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  margin: 1rem;
+  padding: 0.55rem 0.9rem;
+  background: #14202b;
+  color: #f2f5f7;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+#ticker b {
+  color: #f2b134;
+  margin-right: 0.35rem;
+}
+.town.three #ticker {
+  position: fixed;
+  z-index: 2;
+  left: 26rem;
+  right: 0.5rem;
+  bottom: 0;
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 800px) {
+  .town.three #ticker {
+    left: 0.5rem;
+    bottom: auto;
+    top: 3rem;
+  }
+}
+.town .panel {
+  background: #fbf6ea;
+  border-top: 6px solid #a3141a;
+}
+#ticker {
+  background: #5d0b0f;
+}
+/* The title and links stay within the sidebar. */
+.town.three h1 {
+  width: 25rem;
+  font-size: 0.95rem;
+  line-height: 2;
+  margin: 0.4rem 0.6rem;
+}
+.town.three h1 a {
+  margin: 0 1rem 0 0;
+}
+.town.three #controls {
+  top: 5.2rem;
+}
+.town.three #news {
+  max-height: calc(100vh - 31rem);
+}
+.town h1 .links {
+  display: block;
+}
+/* An opaque ticker left a mirrored unpainted strip over the map in headless Chromium. */
+#ticker {
+  opacity: 0.97;
+}

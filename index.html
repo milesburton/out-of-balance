@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Out of Balance</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <h1>
+      <span class="brand">Pennypost</span> Out of Balance: your branch, one trading day
+      <a id="switch" href="?view=flat">Flat view</a>
+      <a id="town" href="town.html">The town</a>
+      <a class="story" href="history.html">What really happened</a>
+    </h1>
+    <main>
+      <section class="terminal" aria-label="Counter terminal">
+        <div id="screen" aria-live="polite"></div>
+      </section>
+      <section id="receipts" class="paper" aria-label="Receipt roll">
+        <h2>RECEIPT ROLL</h2>
+        <ul id="roll"></ul>
+      </section>
+      <button id="pouch" type="button" aria-label="Delivery pouch" hidden></button>
+    </main>
+    <div id="stage"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
