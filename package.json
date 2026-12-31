@@ -9,7 +9,6 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "e2e": "vite build && playwright test",
-    "deploy": "deploy/deploy.sh",
     "prepare": "[ -n \"$CI\" ] || git config core.hooksPath .husky",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint --config .oxlintrc.json --deny-warnings src test e2e",
